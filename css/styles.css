@@ -3552,6 +3552,12 @@ body.light .notif-item.unread {
 .rekap-sisa-row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; color: var(--text-light); }
 .rekap-sisa-paid { color: var(--green); }
 .rekap-sisa-total { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--border); font-weight: 600; color: var(--text); }
-.rekap-sisa-amount { color: var(--red); }
-.rekap-sisa-pending { color: var(--yellow); font-weight: 500; }
+.rekap-sisa-amount { color: var(--red); white-space: nowrap; }
+.rekap-sisa-pending { color: var(--yellow); font-weight: 500; white-space: nowrap; }
 .rekap-sisa-note { display: block; margin-top: 6px; font-size: var(--fs-xs); color: var(--text-muted); }
+/* On narrow screens the icon sits too far right for a 300px popover; anchor it to the full header width instead */
+@media (max-width: 768px) {
+  .rekap-header { position: relative; }
+  .rekap-info { position: static; }
+  .rekap-sisa { left: 0; right: 0; width: auto; max-width: none; }
+}
