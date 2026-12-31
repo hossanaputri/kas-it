@@ -600,7 +600,7 @@
         <div :style="{ width: targetPct + '%', height: '100%', background: 'linear-gradient(90deg,#3f51b5,#5c6bc0)', borderRadius: '6px' }"></div>
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:#666;">
-        <span>{{ fmt(summary.masuk) }}</span>
+        <span>{{ fmt(sisaIuran.paid) }}</span>
         <span>{{ fmt(targetKas) }}</span>
       </div>
     </div>
@@ -863,7 +863,9 @@ const app = createApp({
       return { target, paid, pending, sisa: target - paid };
     },
     simTotal() { return this.positionList.reduce((sum, pos) => sum + (this.simValues[pos] || 0) * this.getPosMemberCount(pos), 0); },
-    targetPct() { if (!this.targetKas) return 0; return Math.min(100, Math.round(((this.summary.masuk - this.summary.keluar) / this.targetKas) * 100)); },
+    // Progress = iuran yang sudah terbayar (approved) dibanding target iuran tahun ini.
+    // Dibulatkan ke bawah supaya tidak tampil 100% sebelum benar-benar lunas.
+    targetPct() { if (!this.targetKas) return 0; return Math.min(100, Math.floor((this.sisaIuran.paid / this.targetKas) * 100)); },
     lateMembers() {
       const now = new Date();
       const year = now.getFullYear();
